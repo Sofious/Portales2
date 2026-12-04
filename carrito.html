@@ -1,24 +1,84 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carrito / Lista de solicitudes | DUB Accessories Shop</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="src/less/style.less" />
+    <link rel="stylesheet" href="src/less/carrito.less" />
+    <script type="module" src="./src/js/carrito.js"></script>
 </head>
-
 <body>
-
     {{>Header}}
-
-    <main class="container section">
-        <h1>Carrito / Lista de solicitudes</h1>
+    <main class="container section dub-cart" id="dub-cart">
+        <nav class="dc-breadcrumb" aria-label="Ruta de navegación">
+            <a href="./index.html">Inicio</a><span aria-hidden="true">/</span>
+            <a href="./catalogo.html">Catálogo</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Mi solicitud</span>
+        </nav>
+        <header class="dc-heading">
+            <span class="dc-kicker">DUB ACCESSORIES SHOP · TEGUCIGALPA</span>
+            <h1>Carrito / Lista de solicitudes</h1>
+            <p>Organiza los repuestos y accesorios que necesitas. Envía tu lista por WhatsApp para confirmar disponibilidad, precio y forma de entrega.</p>
+        </header>
+        <ol class="dc-steps" aria-label="Proceso de solicitud">
+            <li aria-current="step"><span>1</span> Revisa tu lista</li>
+            <li><span>2</span> Envía por WhatsApp</li>
+            <li><span>3</span> Coordina tu compra</li>
+        </ol>
+        <div class="dc-layout">
+            <div class="dc-main">
+                <section class="dc-panel" aria-labelledby="dc-items-title">
+                    <div class="dc-panel-head">
+                        <div><h2 id="dc-items-title">Tu selección</h2><p id="dc-count" aria-live="polite">0 artículos</p></div>
+                        <button class="dc-text-button" id="dc-clear" type="button" hidden>Vaciar lista</button>
+                    </div>
+                    <div id="dc-empty" class="dc-empty">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8h6l5 23h22l5-17H13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="39" r="3"/><circle cx="35" cy="39" r="3"/></svg>
+                        <h3>Tu lista está vacía</h3><p>Explora el catálogo o agrega un repuesto que quieras cotizar.</p>
+                        <a class="dc-primary dc-catalog-link" href="./catalogo.html">Explorar catálogo</a>
+                    </div>
+                    <ul class="dc-items" id="dc-items" aria-label="Artículos seleccionados"></ul>
+                    <a class="dc-continue" href="./catalogo.html">← Seguir explorando el catálogo</a>
+                </section>
+                <section class="dc-panel dc-manual" aria-labelledby="dc-manual-title">
+                    <h2 id="dc-manual-title">¿Buscas un repuesto específico?</h2>
+                    <p>Agrega una solicitud manual para consultar su precio por WhatsApp.</p>
+                    <form id="dc-manual-form">
+                        <div class="dc-manual-fields">
+                            <label>Repuesto o accesorio<input id="dc-manual-name" type="text" maxlength="120" required placeholder="Ej. Pastillas de freno para moto" /></label>
+                            <label>Cantidad<input id="dc-manual-qty" type="number" min="1" max="99" value="1" required /></label>
+                        </div>
+                        <button type="submit" class="dc-outline">+ Agregar a mi lista</button>
+                    </form>
+                </section>
+            </div>
+            <aside class="dc-panel dc-summary" aria-labelledby="dc-summary-title">
+                <h2 id="dc-summary-title">Resumen de solicitud</h2>
+                <dl class="dc-totals">
+                    <div><dt>Unidades</dt><dd id="dc-units">0</dd></div>
+                    <div><dt>Artículos por cotizar</dt><dd id="dc-quote">0</dd></div>
+                    <div class="dc-total"><dt>Subtotal estimado</dt><dd id="dc-subtotal">L 0.00</dd></div>
+                </dl>
+                <p class="dc-small">El subtotal solo incluye productos con precio registrado. No incluye envío ni otros cargos.</p>
+                <div class="dc-contact-fields">
+                    <label for="dc-customer">Tu nombre (opcional)</label>
+                    <input id="dc-customer" type="text" maxlength="80" placeholder="Escribe tu nombre" autocomplete="name" />
+                    <label for="dc-notes">Notas de la solicitud (opcional)</label>
+                    <textarea id="dc-notes" rows="3" maxlength="350" placeholder="Modelo de moto, año, entrega o dudas..."></textarea>
+                </div>
+                <a id="dc-send" class="dc-whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7L4 20l1.4-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8c0 3 3 6 6 6" stroke-linecap="round"/><path d="m9 8 1 2m5 4-2-1" stroke-linecap="round"/></svg>
+                    Enviar solicitud por WhatsApp
+                </a>
+                <p class="dc-small dc-send-help">Se abrirá WhatsApp con tu lista preparada. Revisa el mensaje y pulsa enviar.</p>
+                <div class="dc-notice"><strong>Sin pagos en línea</strong><p>No se solicitan tarjetas ni datos bancarios. El comercio confirma el pedido y acuerda el pago directamente contigo.</p></div>
+            </aside>
+        </div>
+        <p id="dc-status" class="dc-status" role="status" aria-live="polite"></p>
+        <noscript>Activa JavaScript para administrar y enviar tu lista de solicitudes.</noscript>
     </main>
-
     {{>Footer}}
-
 </body>
-
 </html>
