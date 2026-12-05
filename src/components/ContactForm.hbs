@@ -1,0 +1,46 @@
+<form class="contact-form" action="mailto:{{contacto.correo}}" method="post" enctype="text/plain">
+    <h2>Envíanos un mensaje</h2>
+    <p class="contact-form-hint">Los campos con <span aria-hidden="true">*</span> son obligatorios.</p>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required minlength="3" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="0000-0000" pattern="[0-9\-\s\+]{8,15}" autocomplete="tel">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="correo">Correo electrónico *</label>
+        <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required autocomplete="email">
+    </div>
+
+    <div class="form-group">
+        <label for="asunto">Asunto *</label>
+        <select id="asunto" name="asunto" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            {{#each asuntos}}
+                <option value="{{valor}}">{{texto}}</option>
+            {{/each}}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="mensaje">Mensaje *</label>
+        <textarea id="mensaje" name="mensaje" rows="6" placeholder="Cuéntanos qué repuesto o accesorio necesitas" required minlength="10"></textarea>
+    </div>
+
+    <div class="form-check">
+        <input type="checkbox" id="acepto" name="acepto" required>
+        <label for="acepto">
+            He leído y acepto los <a href="politicas.html#terminos">términos</a>
+            y las <a href="politicas.html#privacidad">políticas de privacidad</a> *
+        </label>
+    </div>
+
+    <button type="submit" class="contact-submit">Enviar mensaje</button>
+</form>
