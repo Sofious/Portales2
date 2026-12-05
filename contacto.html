@@ -13,8 +13,25 @@
 
     {{>Header}}
 
-    <main class="container section">
-        <h1>Contáctenos</h1>
+    {{>PageHero
+        hero_eyebrow="Contacto"
+        hero_title="Contáctenos"
+        hero_text="¿Buscas un repuesto o accesorio para tu moto? Escríbenos y te ayudamos a encontrarlo."
+    }}
+
+    <main class="contact-page">
+        <div class="contact-layout">
+
+            <aside class="contact-info">
+                <h2>Información de contacto</h2>
+                {{#each info}}
+                    {{>ContactInfoCard}}
+                {{/each}}
+            </aside>
+
+            {{>ContactForm}}
+
+        </div>
     </main>
 
     {{>Footer}}

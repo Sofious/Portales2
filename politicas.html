@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Políticas y Términos | DUB Accessories Shop</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="src/less/style.less" />
+</head>
+
+<body>
+
+    {{>Header}}
+
+    {{>PageHero
+        hero_eyebrow="Legal"
+        hero_title="Políticas y Términos"
+        hero_text="Conoce las condiciones de uso, el manejo de tus datos y nuestras garantías."
+    }}
+
+    <main class="legal-page">
+        <div class="legal-layout">
+
+            <nav class="legal-index" aria-label="Contenido">
+                <h2>Contenido</h2>
+                <ul>
+                    {{#each secciones}}
+                        <li><a href="#{{id}}">{{titulo}}</a></li>
+                    {{/each}}
+                </ul>
+            </nav>
+
+            <article class="legal-content">
+                <p class="legal-updated">Última actualización: {{actualizado}}</p>
+                {{#each secciones}}
+                    {{>LegalSection}}
+                {{/each}}
+                <p class="legal-contact">
+                    ¿Dudas? Escríbenos desde la página de <a href="contacto.html">Contáctenos</a>.
+                </p>
+            </article>
+
+        </div>
+    </main>
+
+    {{>Footer}}
+
+</body>
+
+</html>
