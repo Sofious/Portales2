@@ -16,7 +16,6 @@
     display: none;
 }
 
-/* Icono hamburguesa (solo visible en tablet y movil) */
 .menu-icon {
     display: none;
     flex-direction: column;
@@ -54,7 +53,6 @@
 }
 
 .main-nav {
-    /* Solo el ul principal, no el del dropdown */
     > ul {
         .flex-center();
         gap: 25px;
@@ -72,7 +70,6 @@
         color: @color-acento;
     }
 
-    /* Enlace del dropdown con icono */
     .dropdown-toggle {
         display: inline-flex;
         align-items: center;
@@ -86,7 +83,6 @@
         }
     }
 
-    /* Dropdown */
     .dropdown {
         position: relative;
 
@@ -121,7 +117,6 @@
             display: flex;
         }
 
-        /* La flecha gira al abrir el menu */
         &:hover > .dropdown-toggle .icon-chevron,
         &:focus-within > .dropdown-toggle .icon-chevron {
             transform: rotate(180deg);
@@ -144,6 +139,22 @@
             width: 22px;
             height: 22px;
             flex-shrink: 0;
+        }
+    }
+
+    .cart-count {
+        .flex-center();
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        background-color: @color-principal;
+        color: @color-acento;
+        border-radius: 10px;
+        font-size: @texto-pequeno;
+        font-weight: bold;
+
+        &[hidden] {
+            display: none;
         }
     }
 }

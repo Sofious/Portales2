@@ -13,11 +13,35 @@
 
     {{>Header}}
 
-    <main class="container section">
-        <h1>Catálogo general</h1>
+    {{>PageHero
+        hero_eyebrow="Catálogo"
+        hero_title="Catálogo general"
+        hero_text="Repuestos y accesorios para tu moto. Filtra por categoría, modelo y año para encontrar la pieza correcta."
+    }}
+
+    <main class="catalog-page">
+
+        {{>CatalogFilters}}
+
+        <div class="catalog-toolbar">
+            <p class="catalog-count" id="catalogo-contador" aria-live="polite"></p>
+        </div>
+
+        <section class="catalog-grid" id="catalogo-grid" aria-label="Productos">
+            {{#each productos}}
+                {{>ProductCard}}
+            {{/each}}
+        </section>
+
+        <p class="catalog-empty" id="catalogo-vacio" hidden>
+            No encontramos productos con esos filtros. Prueba con otra combinación.
+        </p>
+
     </main>
 
     {{>Footer}}
+
+    <script type="module" src="/src/js/catalog-page.js"></script>
 
 </body>
 

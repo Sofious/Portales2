@@ -1,4 +1,3 @@
-
 <footer class="main-footer">
     <div class="footer-container">
 
@@ -10,14 +9,14 @@
             </a>
 
             <p>
-                Encuentra los repuestos y accesorios que necesitas
-                para tu motocicleta. Calidad y variedad en un solo lugar.
+                Repuestos y accesorios para motocicletas en {{contacto.ubicacion}}.
+                Calidad y variedad en un solo lugar.
             </p>
 
             <div class="footer-social">
                 <a href="#" aria-label="Facebook">FB</a>
                 <a href="#" aria-label="Instagram">IG</a>
-                <a href="#" aria-label="WhatsApp">WA</a>
+                <a href="{{contacto.whatsappEnlace}}" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a>
             </div>
         </div>
 
@@ -28,6 +27,8 @@
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="catalogo.html">Catálogo</a></li>
                 <li><a href="acerca.html">Nosotros</a></li>
+                <li><a href="faq.html">Preguntas frecuentes</a></li>
+                <li><a href="politicas.html">Políticas y términos</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
             </ul>
         </div>
@@ -36,19 +37,19 @@
         <div class="footer-section">
             <h3>Categorías</h3>
             <ul>
-                <li><a href="catalogo.html">Repuestos</a></li>
-                <li><a href="catalogo.html">Accesorios</a></li>
-                <li><a href="catalogo.html">Cascos</a></li>
-                <li><a href="catalogo.html">Equipamiento</a></li>
+                {{#each categorias}}
+                    <li><a href="catalogo.html?categoria={{slug}}">{{nombre}}</a></li>
+                {{/each}}
             </ul>
         </div>
 
         <!-- Contacto -->
         <div class="footer-section footer-contact">
             <h3>Contáctanos</h3>
-            <p><span>Teléfono:</span> 0000-0000</p>
-            <p><span>Ubicación:</span> Tegucigalpa, Honduras</p>
-            <p><span>Horario:</span> Atención al cliente</p>
+            <p><span>Teléfono:</span> <a href="{{contacto.telefonoEnlace}}">{{contacto.telefono}}</a></p>
+            <p><span>Correo:</span> <a href="mailto:{{contacto.correo}}">{{contacto.correo}}</a></p>
+            <p><span>Ubicación:</span> {{contacto.ubicacion}}</p>
+            <p><span>Horario:</span> {{contacto.horario}}</p>
         </div>
 
     </div>
@@ -59,3 +60,6 @@
         <span>Diseñado para los amantes de las motocicletas.</span>
     </div>
 </footer>
+
+<!-- Actualiza el contador del carrito en todas las páginas -->
+<script type="module" src="/src/js/carrito.js"></script>

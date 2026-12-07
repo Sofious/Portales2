@@ -107,6 +107,14 @@
                 color: @color-destacado;
                 font-weight: bold;
             }
+
+            a {
+                color: @color-texto-secundario;
+                text-decoration: none;
+                word-break: break-word;
+                .transition();
+                .hover-accent();
+            }
         }
     }
 
@@ -118,7 +126,8 @@
         align-items: center;
         gap: @espaciado-sm;
 
-        p, span {
+        p,
+        span {
             color: @color-texto-secundario;
             font-size: @texto-pequeno;
         }

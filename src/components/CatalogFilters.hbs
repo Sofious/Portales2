@@ -1,0 +1,38 @@
+<form class="catalog-filters" id="catalog-filters" aria-label="Filtros del catálogo">
+
+    <div class="filter-group">
+        <label for="filtro-categoria">Categoría</label>
+        <select id="filtro-categoria">
+            <option value="">Todas las categorías</option>
+            {{#each categorias}}
+                <option value="{{slug}}">{{nombre}}</option>
+            {{/each}}
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="filtro-moto">Moto</label>
+        <select id="filtro-moto">
+            <option value="">Todas las motos</option>
+            {{#each motos}}
+                <optgroup label="{{marca}}">
+                    {{#each modelos}}
+                        <option value="{{valor}}">{{texto}}</option>
+                    {{/each}}
+                </optgroup>
+            {{/each}}
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="filtro-anio">Año</label>
+        <select id="filtro-anio">
+            <option value="">Todos los años</option>
+            {{#each anios}}
+                <option value="{{this}}">{{this}}</option>
+            {{/each}}
+        </select>
+    </div>
+
+    <button type="button" class="filter-clear" id="filtro-limpiar">Limpiar filtros</button>
+</form>
