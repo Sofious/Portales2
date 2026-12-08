@@ -1,0 +1,754 @@
+/* ==========================================
+   EVENTOS Y LANZAMIENTOS
+========================================== */
+
+.eventos-page {
+    background: @color-fondo;
+    color: @color-texto;
+    overflow: hidden;
+}
+
+/* ===== PORTADA PRINCIPAL ===== */
+
+.eventos-hero {
+    min-height: 530px;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    background: @color-secundario;
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 65px 8% 65px 12%;
+
+        h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            font-weight: 800;
+            line-height: 1.12;
+            margin: 23px 0;
+        }
+
+        p {
+            color: @color-texto-secundario;
+            font-size: @texto-base;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+    }
+
+    &__button {
+        .button-primary();
+        gap: 20px;
+        margin-top: 30px;
+        padding: 15px 23px;
+        text-decoration: none;
+    }
+
+    &__image {
+        position: relative;
+        min-height: 530px;
+        overflow: hidden;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    @color-secundario 0%,
+                    transparent 45%);
+        }
+
+        img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+}
+
+.eventos-eyebrow {
+    color: @color-acento;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+
+/* ==========================================
+   EVENTO DESTACADO
+========================================== */
+
+.eventos-featured {
+    width: 90%;
+    max-width: @ancho-contenedor;
+    margin: 65px auto 85px;
+}
+
+.eventos-section-heading {
+    margin-bottom: 30px;
+
+    h2 {
+        font-size: clamp(29px, 4vw, 39px);
+        margin: 13px 0;
+    }
+
+    p {
+        color: @color-texto-secundario;
+        font-size: @texto-normal;
+        line-height: 1.7;
+    }
+}
+
+.evento-featured {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    background: @color-secundario;
+    border: 1px solid @color-borde;
+    border-radius: @radio-borde-lg;
+    overflow: hidden;
+    transition: @transicion-normal;
+
+    &:hover {
+        border-color: @color-destacado;
+        box-shadow: @sombra-media;
+    }
+
+    &__image {
+        position: relative;
+        min-height: 430px;
+        overflow: hidden;
+
+        img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+    }
+
+    &:hover &__image img {
+        transform: scale(1.04);
+    }
+
+    &__badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 10px 15px;
+        background: @color-destacado;
+        color: @color-principal;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: @radio-borde-sm;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 40px;
+
+        h2 {
+            font-size: clamp(27px, 3vw, 37px);
+            line-height: 1.3;
+            margin: 18px 0;
+        }
+
+        p {
+            color: @color-texto-secundario;
+            font-size: @texto-normal;
+            line-height: 1.8;
+        }
+    }
+
+    &__category {
+        color: @color-destacado;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    &__details {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 25px 0;
+        width: 100%;
+        padding: 20px 0;
+        border-top: 1px solid @color-borde;
+        border-bottom: 1px solid @color-borde;
+
+        >div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: @color-texto-secundario;
+            font-size: @texto-normal;
+        }
+    }
+
+    &__button {
+        .button-primary();
+        padding: 15px 23px;
+        gap: 20px;
+        cursor: pointer;
+    }
+}
+
+/* ==========================================
+   PRÓXIMOS EVENTOS
+========================================== */
+
+.eventos-publications {
+    width: 90%;
+    max-width: @ancho-contenedor;
+    margin: 85px auto 100px;
+}
+
+.eventos-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 35px;
+
+    h2 {
+        font-size: clamp(29px, 4vw, 39px);
+        margin: 13px 0;
+    }
+
+    p {
+        color: @color-texto-secundario;
+        font-size: @texto-normal;
+        line-height: 1.7;
+    }
+
+    &__count {
+        color: @color-destacado;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        white-space: nowrap;
+        padding-bottom: 5px;
+    }
+}
+
+/* ===== FILTROS ===== */
+
+.eventos-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 0;
+    border-top: 1px solid @color-borde;
+    border-bottom: 1px solid @color-borde;
+}
+
+.evento-filter {
+    background: transparent;
+    border: 1px solid @color-borde;
+    border-radius: 30px;
+    padding: 11px 20px;
+    color: @color-texto-secundario;
+    font-family: @fuente-principal;
+    font-size: @texto-pequeno;
+    font-weight: 600;
+    cursor: pointer;
+    transition: @transicion-normal;
+
+    &:hover {
+        color: @color-acento;
+        border-color: @color-acento;
+    }
+
+    &.active {
+        background: @color-acento;
+        color: @color-principal;
+        border-color: @color-acento;
+    }
+}
+
+.eventos-results {
+    color: @color-texto-secundario;
+    font-size: @texto-pequeno;
+    margin: 20px 0;
+}
+
+/* ==========================================
+   TARJETAS DE EVENTOS
+========================================== */
+
+.eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.evento-card {
+    display: flex;
+    flex-direction: column;
+    background: @color-secundario;
+    border: 1px solid @color-borde;
+    border-radius: @radio-borde-md;
+    overflow: hidden;
+    transition: @transicion-normal;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &:hover {
+        transform: translateY(-7px);
+        border-color: @color-acento;
+        box-shadow: @sombra-media;
+    }
+
+    &__image {
+        position: relative;
+        height: 240px;
+        background: @color-principal;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+    }
+
+    &:hover &__image img {
+        transform: scale(1.06);
+    }
+
+    &__status {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: @color-principal;
+        color: @color-acento;
+        border: 1px solid @color-acento;
+        border-radius: 20px;
+        padding: 7px 12px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 23px;
+
+        h3 {
+            font-size: @texto-subtitulo;
+            line-height: 1.5;
+            margin: 16px 0 12px;
+        }
+    }
+
+    &__category {
+        align-self: flex-start;
+        padding: 8px 12px;
+        background: fade(@color-destacado, 12%);
+        color: @color-destacado;
+        font-size: 10px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border-radius: @radio-borde-sm;
+    }
+
+    &__description {
+        color: @color-texto-secundario;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    &__details {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 0;
+        margin-top: auto;
+        border-top: 1px solid @color-borde;
+    }
+
+    &__detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: @color-texto-secundario;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    &__button {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 15px 0 0;
+        background: transparent;
+        border: none;
+        border-top: 1px solid @color-borde;
+        color: @color-acento;
+        font-family: @fuente-principal;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: @transicion-normal;
+
+        &:hover {
+            color: @color-destacado;
+        }
+
+        span {
+            font-size: 20px;
+            transition: @transicion-normal;
+        }
+
+        &:hover span {
+            transform: translateX(5px);
+        }
+    }
+}
+
+/* ===== MENSAJE SIN RESULTADOS ===== */
+
+.eventos-empty {
+    padding: 65px 20px;
+    text-align: center;
+    background: @color-secundario;
+    border-radius: @radio-borde-md;
+    margin-top: 25px;
+
+    &[hidden] {
+        display: none;
+    }
+
+    h3 {
+        margin-bottom: 12px;
+    }
+
+    p {
+        color: @color-texto-secundario;
+    }
+}
+
+/* ==========================================
+   INVITACIÓN A LA COMUNIDAD
+========================================== */
+
+.eventos-cta {
+    padding: 85px 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at center,
+            fade(@color-acento, 13%),
+            transparent 60%),
+        @color-secundario;
+
+    border-top: 1px solid @color-borde;
+
+    &__content {
+        max-width: 750px;
+        margin: auto;
+
+        >span {
+            color: @color-destacado;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.3;
+            margin: 20px 0;
+        }
+
+        p {
+            color: @color-texto-secundario;
+            font-size: @texto-normal;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        a {
+            .button-primary();
+            padding: 15px 25px;
+            gap: 15px;
+            text-decoration: none;
+        }
+    }
+}
+
+/* ==========================================
+   MODAL DE DETALLES DEL EVENTO
+========================================== */
+
+.evento-modal {
+    position: fixed;
+    inset: 0;
+    width: 90%;
+    max-width: 850px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    background: @color-secundario;
+    color: @color-texto;
+    border: 1px solid @color-borde;
+    border-radius: @radio-borde-lg;
+    box-shadow: @sombra-media;
+    overflow: auto;
+
+    &::backdrop {
+        background: fade(@color-principal, 90%);
+        backdrop-filter: blur(6px);
+    }
+
+    &__content {
+        position: relative;
+    }
+
+    &__close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 2;
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: @color-principal;
+        color: @color-texto;
+        border: 1px solid @color-borde;
+        border-radius: 50%;
+        font-size: 28px;
+        cursor: pointer;
+        transition: @transicion-normal;
+
+        &:hover {
+            background: @color-acento;
+            color: @color-principal;
+            border-color: @color-acento;
+        }
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        max-height: 380px;
+        object-fit: cover;
+        background: @color-principal;
+    }
+
+    &__info {
+        padding: 30px;
+
+        h2 {
+            font-size: 28px;
+            line-height: 1.3;
+            margin: 20px 0 15px;
+        }
+    }
+
+    &__labels {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__category {
+        color: @color-destacado;
+        background: fade(@color-destacado, 12%);
+        padding: 8px 12px;
+        border-radius: @radio-borde-sm;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    &__status {
+        color: @color-acento;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    &__description {
+        color: @color-texto-secundario;
+        font-size: @texto-normal;
+        line-height: 1.8;
+    }
+
+    &__details {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px 0;
+        margin: 20px 0;
+        border-top: 1px solid @color-borde;
+        border-bottom: 1px solid @color-borde;
+
+        >div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: @color-texto-secundario;
+            font-size: @texto-normal;
+        }
+    }
+
+    &__notice {
+        color: @color-destacado;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    &__contact {
+        .button-primary();
+        padding: 13px 20px;
+        gap: 15px;
+        text-decoration: none;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+    .eventos-hero {
+        grid-template-columns: 1fr 1fr;
+        min-height: 440px;
+
+        &__content {
+            padding: 40px;
+        }
+
+        &__image {
+            min-height: 440px;
+        }
+    }
+
+    .evento-featured {
+        grid-template-columns: 1fr 1fr;
+
+        &__content {
+            padding: 25px;
+        }
+    }
+
+    .eventos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - CELULARES
+========================================== */
+
+@media (max-width: 650px) {
+    .eventos-hero {
+        grid-template-columns: 1fr;
+
+        &__content {
+            padding: 55px 7% 40px;
+
+            h1 {
+                font-size: 39px;
+            }
+        }
+
+        &__image {
+            min-height: 300px;
+
+            &::after {
+                background: linear-gradient(0deg,
+                        @color-secundario,
+                        transparent 70%);
+            }
+        }
+    }
+
+    .eventos-featured {
+        margin: 45px auto 55px;
+    }
+
+    .evento-featured {
+        grid-template-columns: 1fr;
+
+        &__image {
+            min-height: 260px;
+        }
+
+        &__content {
+            padding: 25px;
+        }
+    }
+
+    .eventos-heading {
+        flex-direction: column;
+        align-items: flex-start;
+
+        &__count {
+            padding: 0;
+        }
+    }
+
+    .eventos-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .evento-card__image {
+        height: 230px;
+    }
+
+    .eventos-filters {
+        gap: 8px;
+    }
+
+    .evento-filter {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .eventos-publications {
+        margin: 55px auto 65px;
+    }
+
+    .eventos-cta {
+        padding: 60px 20px;
+    }
+
+    .evento-modal {
+        width: 94%;
+
+        &__info {
+            padding: 20px;
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+
+        &__image {
+            max-height: 260px;
+        }
+    }
+}
