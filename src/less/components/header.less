@@ -35,19 +35,35 @@
 
 .brand-section {
     .brand-link {
-        .flex-column();
+        display: flex;
+        align-items: center;
+        gap: 12px;
         text-decoration: none;
 
-        h1 {
-            color: @color-texto;
-            font-size: @texto-titulo;
-            line-height: 1;
+        .brand-logo {
+            display: block;
+            height: 64px;
+            width: auto;
+            flex-shrink: 0;
         }
 
-        span {
-            color: @color-acento;
-            font-size: @texto-pequeno;
-            letter-spacing: 2px;
+        .brand-text {
+            .flex-column();
+            gap: 2px;
+
+            h1 {
+                color: @color-texto;
+                font-size: 26px;
+                line-height: 1;
+                letter-spacing: 1px;
+            }
+
+            small {
+                color: @color-acento;
+                font-size: 10px;
+                letter-spacing: 2px;
+                white-space: nowrap;
+            }
         }
     }
 }
@@ -161,12 +177,31 @@
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: @breaks[desktop]) {
-    .menu-icon {
-        display: flex;
+    .brand-section .brand-link {
+        .brand-logo {
+            height: 52px;
+        }
+
+        .brand-text {
+            display: none;
+        }
     }
 
     .cart-section {
         margin-left: auto;
+
+        a {
+            padding: 11px 13px;
+        }
+
+        .cart-label {
+            display: none;
+        }
+    }
+
+    .menu-icon {
+        display: flex;
+        padding: 4px;
     }
 
     .main-nav {
@@ -214,5 +249,12 @@
     /* Al marcar el checkbox, se muestra el menu */
     #menu-toggle:checked ~ .main-nav {
         display: block;
+    }
+}
+
+/* Pantallas muy angostas: logo un poco mas pequeno */
+@media (max-width: 430px) {
+    .brand-section .brand-link .brand-logo {
+        height: 46px;
     }
 }

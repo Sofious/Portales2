@@ -5,14 +5,14 @@ const data = {
 
   subtitulo:
     "Explora el mundo de las motocicletas con DUB. Descubre las últimas tendencias, conoce más sobre repuestos y accesorios, aprende a cuidar tu motocicleta y encuentra consejos para disfrutar cada recorrido con mayor seguridad y confianza.",
-  imagen_portada: "/img/blog/portada-blog.jpg",
+  imagen_portada: "/img/blog/portada-enduro.jpg",
 
   destacado: {
     categoria: "DESTACADO",
     titulo: "Todo lo que necesitas para disfrutar tu motocicleta al máximo",
     descripcion:
       "Encuentra información, recomendaciones y consejos para conocer mejor tu motocicleta, elegir los accesorios adecuados y mantenerla siempre en buenas condiciones.",
-    imagen: "/img/blog/portada-blog.jpg",
+    imagen: "/img/blog/destacado-mecanico.jpg",
   },
 
   categorias: [

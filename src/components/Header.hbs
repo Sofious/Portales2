@@ -3,8 +3,11 @@
 
         <div class="brand-section">
             <a href="index.html" class="brand-link">
-                <h1>{{titulo}}</h1>
-                <span>ACCESSORIES SHOP</span>
+                <img class="brand-logo" src="/img/logo/dub-logo.png" alt="DUB Accessories Shop">
+                <div class="brand-text">
+                    <h1>{{titulo}}</h1>
+                    <small>ACCESSORIES SHOP</small>
+                </div>
             </a>
         </div>
 
@@ -21,7 +24,7 @@
         <nav class="main-nav">
             <ul>
                 <li>
-                    <a href="index.html" class="active">Inicio</a>
+                    <a href="index.html">Inicio</a>
                 </li>
 
                 <li>
@@ -66,13 +69,28 @@
 
         <!-- Carrito -->
         <div class="cart-section">
-            <a href="carrito.html">
+            <a href="carrito.html" aria-label="Carrito de compras">
                 <div class="icon-car-shopping">
-                    <img src="/icons/Icono-Carrito.svg" alt="Carrito de compras">
-                    <span>Carrito</span>
+                    <img src="/icons/Icono-Carrito.svg" alt="">
+                    <span class="cart-label">Carrito</span>
                     <span class="cart-count" id="cart-count" hidden>0</span>
                 </div>
             </a>
         </div>
     </div>
+
+    <script>
+        (function () {
+            var actual = location.pathname.split("/").pop() || "index.html";
+            var enlace = document.querySelector('.main-nav a[href="' + actual + '"]');
+            if (!enlace) return;
+
+            enlace.classList.add("active");
+
+            var dropdown = enlace.closest(".dropdown");
+            if (dropdown) {
+                dropdown.querySelector(".dropdown-toggle").classList.add("active");
+            }
+        })();
+    </script>
 </header>
