@@ -125,7 +125,7 @@ categorias.forEach((categoria) => {
             agotado: item.stock === 0,
             categoria: categoria.slug,
             categoriaNombre: categoria.nombre,
-            imagen: encodeURI(`/img/${categoria.carpeta}/${item.archivo}`),
+            imagen: encodeURI(`img/${categoria.carpeta}/${item.archivo}`),
             compatTexto: textoCompatibilidad(item.motos),
             compatJson: JSON.stringify(item.motos)
         });

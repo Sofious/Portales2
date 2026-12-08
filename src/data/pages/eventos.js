@@ -6,7 +6,7 @@ const data = {
     subtitulo:
         "Vive la pasión por las motocicletas junto a nuestra comunidad. Descubre encuentros, rodadas, exhibiciones y las últimas novedades en accesorios.",
 
-    imagen_portada: "/img/eventos/portada-eventos.jpg",
+    imagen_portada: "img/eventos/portada-eventos.jpg",
 
     categorias: [
         "Todos",
@@ -26,7 +26,7 @@ const data = {
         fecha: "23 de enero de 2027",
         hora: "9:00 AM",
         ubicacion: "Tegucigalpa, Honduras",
-        imagen: "/img/eventos/encuentro-dub.jpg",
+        imagen: "img/eventos/encuentro-dub.jpg",
         estado: "Próximamente",
     },
 
@@ -43,7 +43,7 @@ const data = {
             fecha: "6 de febrero de 2027",
             hora: "7:00 AM",
             ubicacion: "Lago de Yojoa, Honduras",
-            imagen: "/img/eventos/rodada-yojoa.jpg",
+            imagen: "img/eventos/rodada-yojoa.jpg",
             estado: "Próximamente",
         },
         {
@@ -56,7 +56,7 @@ const data = {
             fecha: "13 de febrero de 2027",
             hora: "10:00 AM",
             ubicacion: "San Pedro Sula, Honduras",
-            imagen: "/img/eventos/lanzamiento-accesorios.jpg",
+            imagen: "img/eventos/lanzamiento-accesorios.jpg",
             estado: "Próximamente",
         },
         {
@@ -69,7 +69,7 @@ const data = {
             fecha: "27 de febrero de 2027",
             hora: "2:00 PM",
             ubicacion: "Tegucigalpa, Honduras",
-            imagen: "/img/eventos/exhibicion-motos.jpg",
+            imagen: "img/eventos/exhibicion-motos.jpg",
             estado: "Próximamente",
         },
         {
@@ -82,7 +82,7 @@ const data = {
             fecha: "13 de marzo de 2027",
             hora: "7:00 AM",
             ubicacion: "Tela, Atlántida",
-            imagen: "/img/eventos/rodada-caribe.jpg",
+            imagen: "img/eventos/rodada-caribe.jpg",
             estado: "Próximamente",
         },
         {
@@ -95,7 +95,7 @@ const data = {
             fecha: "20 de marzo de 2027",
             hora: "10:00 AM",
             ubicacion: "San Pedro Sula, Honduras",
-            imagen: "/img/eventos/tecnologia-motos.jpg",
+            imagen: "img/eventos/tecnologia-motos.jpg",
             estado: "Próximamente",
         },
         {
@@ -108,7 +108,7 @@ const data = {
             fecha: "3 de abril de 2027",
             hora: "9:00 AM",
             ubicacion: "La Ceiba, Atlántida",
-            imagen: "/img/eventos/encuentro-caribe.jpg",
+            imagen: "img/eventos/encuentro-caribe.jpg",
             estado: "Próximamente",
         },
     ],

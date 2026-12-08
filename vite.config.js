@@ -17,6 +17,8 @@ const paginas = Object.fromEntries(
 
 export default defineConfig({
     appType: "mpa",
+    // En GitHub Pages el sitio vive en /Portales2/; en local se mantiene en la raíz.
+    base: process.env.GITHUB_PAGES ? "/Portales2/" : "/",
     plugins: [
         handlebars({
             partialDirectory: resolve(__dirname, "src/components"),

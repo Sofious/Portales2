@@ -27,11 +27,11 @@ const destacados = nombresDestacados.map((nombre) => {
 });
 
 const fotos = [
-    { inclinacion: "left", pin: "red", imagen: "/img/blog/cascos.jpg", alt: "Cascos de motocicleta", leyenda: "Cascos y seguridad" },
-    { inclinacion: "right-subtle", pin: "green", imagen: "/img/blog/estribos.jpg", alt: "Estribos de motocicleta", leyenda: "Estribos y comodidad" },
-    { inclinacion: "right", pin: "yellow", imagen: "/img/blog/protectores.jpg", alt: "Protectores de motocicleta", leyenda: "Protectores" },
-    { inclinacion: "left-subtle", pin: "blue", imagen: "/img/blog/personalizacion.jpg", alt: "Personalización de motocicleta", leyenda: "Personalización" },
-    { inclinacion: "left", pin: "yellow", imagen: "/img/blog/tendencias.jpg", alt: "Tendencias en accesorios", leyenda: "Tendencias" }
+    { inclinacion: "left", pin: "red", imagen: "img/blog/cascos.jpg", alt: "Cascos de motocicleta", leyenda: "Cascos y seguridad" },
+    { inclinacion: "right-subtle", pin: "green", imagen: "img/blog/estribos.jpg", alt: "Estribos de motocicleta", leyenda: "Estribos y comodidad" },
+    { inclinacion: "right", pin: "yellow", imagen: "img/blog/protectores.jpg", alt: "Protectores de motocicleta", leyenda: "Protectores" },
+    { inclinacion: "left-subtle", pin: "blue", imagen: "img/blog/personalizacion.jpg", alt: "Personalización de motocicleta", leyenda: "Personalización" },
+    { inclinacion: "left", pin: "yellow", imagen: "img/blog/tendencias.jpg", alt: "Tendencias en accesorios", leyenda: "Tendencias" }
 ];
 
 const data = {
@@ -41,12 +41,12 @@ const data = {
         boton: "Ver catálogo",
         enlace: "catalogo.html",
         fotos: [
-            { imagen: "/img/carousel/moto1-hd.jpg", alt: "Moto deportiva negra entre humo" },
-            { imagen: "/img/carousel/moto2-hd.jpg", alt: "Piloto inclinando en la pista" },
-            { imagen: "/img/carousel/moto3-hd.jpg", alt: "Moto naranja en estudio" },
-            { imagen: "/img/carousel/moto4.jpeg", alt: "Honda CBR roja al atardecer" },
-            { imagen: "/img/carousel/moto5-hd.jpg", alt: "Moto deportiva en circuito" },
-            { imagen: "/img/carousel/moto6-hd.jpg", alt: "Moto amarilla junto al lago" }
+            { imagen: "img/carousel/moto1-hd.jpg", alt: "Moto deportiva negra entre humo" },
+            { imagen: "img/carousel/moto2-hd.jpg", alt: "Piloto inclinando en la pista" },
+            { imagen: "img/carousel/moto3-hd.jpg", alt: "Moto naranja en estudio" },
+            { imagen: "img/carousel/moto4.jpeg", alt: "Honda CBR roja al atardecer" },
+            { imagen: "img/carousel/moto5-hd.jpg", alt: "Moto deportiva en circuito" },
+            { imagen: "img/carousel/moto6-hd.jpg", alt: "Moto amarilla junto al lago" }
         ]
     },
     destacados,
