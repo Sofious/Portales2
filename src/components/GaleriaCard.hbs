@@ -1,0 +1,21 @@
+<article class="galeria-card" data-category="{{categoria}}">
+    <div class="galeria-card__image">
+        <img src="{{imagen}}" alt="{{titulo}}" loading="lazy" />
+    </div>
+
+    <div class="galeria-card__content">
+        <span class="galeria-card__category">
+            {{categoria}}
+        </span>
+
+        <h3>{{titulo}}</h3>
+
+        <p>{{descripcion}}</p>
+
+        <button type="button" class="galeria-card__button" data-title="{{titulo}}" data-image="{{imagen}}"
+            data-description="{{descripcion}}">
+            Ver fotografía
+            <span>→</span>
+        </button>
+    </div>
+</article>

@@ -1,0 +1,51 @@
+<article class="evento-card" data-category="{{categoria}}">
+
+    <div class="evento-card__image">
+        <img src="{{imagen}}" alt="{{titulo}}" loading="lazy" />
+
+        <span class="evento-card__status">
+            {{estado}}
+        </span>
+    </div>
+
+    <div class="evento-card__content">
+
+        <span class="evento-card__category">
+            {{etiqueta}}
+        </span>
+
+        <h3>{{titulo}}</h3>
+
+        <p class="evento-card__description">
+            {{descripcion}}
+        </p>
+
+        <div class="evento-card__details">
+
+            <div class="evento-card__detail">
+                <span>📅</span>
+                <span>{{fecha}}</span>
+            </div>
+
+            <div class="evento-card__detail">
+                <span>🕒</span>
+                <span>{{hora}}</span>
+            </div>
+
+            <div class="evento-card__detail">
+                <span>📍</span>
+                <span>{{ubicacion}}</span>
+            </div>
+
+        </div>
+
+        <button type="button" class="evento-card__button" data-title="{{titulo}}" data-image="{{imagen}}"
+            data-description="{{descripcion}}" data-category="{{categoria}}" data-date="{{fecha}}" data-time="{{hora}}"
+            data-location="{{ubicacion}}" data-status="{{estado}}">
+            Ver detalles
+            <span>→</span>
+        </button>
+
+    </div>
+
+</article>

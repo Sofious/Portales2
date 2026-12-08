@@ -4,21 +4,129 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Galería de clientes | DUB Accessories Shop</title>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="src/less/style.less" />
 </head>
 
 <body>
-
     {{>Header}}
 
-    <main class="container section">
-        <h1>Galería de clientes</h1>
+    <main class="galeria-page">
+
+        <!-- Portada principal -->
+        <section class="galeria-hero">
+            <div class="galeria-hero__content">
+                <span class="galeria-eyebrow">
+                    DUB ACCESSORIES SHOP / COMUNIDAD
+                </span>
+
+                <h1>{{pagina_titulo}}</h1>
+
+                <p>{{subtitulo}}</p>
+
+                <a href="#motocicletas" class="galeria-hero__button">
+                    Explorar galería
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="galeria-hero__image">
+                <img src="{{imagen_portada}}" alt="Comunidad de motociclistas DUB" />
+            </div>
+        </section>
+
+        <!-- Galería de motocicletas -->
+        <section class="galeria-publications container" id="motocicletas">
+            <div class="galeria-heading">
+                <div>
+                    <span class="galeria-eyebrow">
+                        NUESTRA COMUNIDAD
+                    </span>
+
+                    <h2>Motocicletas de nuestros clientes</h2>
+
+                    <p>
+                        Explora diferentes estilos de motocicletas
+                        y descubre nuevas ideas para personalizar la tuya.
+                    </p>
+                </div>
+
+                <span class="galeria-heading__count">
+                    {{totalMotocicletas}} MOTOCICLETAS
+                </span>
+            </div>
+
+            <!-- Filtros por categoría -->
+            <div class="galeria-filters" aria-label="Filtrar motocicletas">
+                {{#each categorias}}
+                <button type="button" class="galeria-filter {{#if @first}}active{{/if}}" data-filter="{{this}}"
+                    aria-pressed="{{#if @first}}true{{else}}false{{/if}}">
+                    {{this}}
+                </button>
+                {{/each}}
+            </div>
+
+            <p class="galeria-results" aria-live="polite"></p>
+
+            <!-- Tarjetas dinámicas -->
+            <div class="galeria-grid">
+                {{#each motocicletas}}
+                {{>GaleriaCard}}
+                {{/each}}
+            </div>
+
+            <!-- Mensaje sin resultados -->
+            <div class="galeria-empty" hidden>
+                <h3>No encontramos motocicletas</h3>
+
+                <p>Prueba seleccionando otra categoría.</p>
+            </div>
+        </section>
+
+        <!-- Invitación a participar -->
+        <section class="galeria-cta">
+            <div class="galeria-cta__content">
+                <span>FORMA PARTE DE NUESTRA COMUNIDAD</span>
+
+                <h2>¿Quieres aparecer en nuestra galería?</h2>
+
+                <p>
+                    Comparte una fotografía de tu motocicleta
+                    y muestra tu estilo a nuestra comunidad DUB.
+                </p>
+
+                <a href="{{contacto.whatsappEnlace}}" target="_blank" rel="noopener noreferrer">
+                    Comparte tu motocicleta
+                    <span>→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Ventana para ampliar fotografías -->
+        <dialog class="galeria-modal" aria-labelledby="galeria-modal-title">
+            <div class="galeria-modal__content">
+                <button type="button" class="galeria-modal__close" aria-label="Cerrar fotografía">
+                    &times;
+                </button>
+
+                <img class="galeria-modal__image" alt="Fotografía ampliada" />
+
+                <div class="galeria-modal__info">
+                    <h2 class="galeria-modal__title" id="galeria-modal-title"></h2>
+
+                    <p class="galeria-modal__description"></p>
+                </div>
+            </div>
+        </dialog>
+
     </main>
 
     {{>Footer}}
 
+    <script type="module" src="/src/js/galeria.js"></script>
 </body>
 
 </html>
