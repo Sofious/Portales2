@@ -1,0 +1,27 @@
+<article class="product-card"
+    data-id="{{id}}"
+    data-nombre="{{nombre}}"
+    data-precio="{{precio}}"
+    data-imagen="{{imagen}}"
+    data-categoria="{{categoria}}"
+    data-compat="{{compatJson}}">
+
+    <div class="product-card-image">
+        <img src="{{imagen}}" alt="{{nombre}}" width="800" height="800" loading="lazy">
+        <span class="product-card-stock is-{{estado}}">{{estadoTexto}}</span>
+    </div>
+
+    <div class="product-card-body">
+        <span class="product-card-category">{{categoriaNombre}}</span>
+        <h3 class="product-card-name">{{nombre}}</h3>
+        <span class="product-card-sku">SKU: {{sku}}</span>
+        <p class="product-card-compat">{{compatTexto}}</p>
+
+        <div class="product-card-footer">
+            <span class="product-card-price">{{precioTexto}}</span>
+            <button type="button" class="product-card-add"{{#if agotado}} disabled{{/if}}>
+                {{#if agotado}}Agotado{{else}}Agregar{{/if}}
+            </button>
+        </div>
+    </div>
+</article>

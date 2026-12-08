@@ -1,24 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FAQ envíos y pagos | DUB Accessories Shop</title>
+
+    <title>Preguntas frecuentes | DUB Accessories Shop</title>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="src/less/style.less" />
-</head>
+  </head>
 
-<body>
-
+  <body>
     {{>Header}}
 
-    <main class="container section">
-        <h1>FAQ envíos/pagos</h1>
+    <main class="faq-page">
+      <section class="faq-hero">
+        <div class="faq-hero__content">
+          <span class="faq-hero__tag"> CENTRO DE AYUDA DUB </span>
+
+          <h1>{{pagina_titulo}}</h1>
+
+          <p>{{subtitulo}}</p>
+        </div>
+      </section>
+
+      <section class="faq-intro container">
+        <span>TE AYUDAMOS</span>
+
+        <h2>¿En qué podemos ayudarte?</h2>
+
+        <p>
+          Encuentra respuestas a las consultas más comunes sobre DUB Accessories
+          Shop.
+        </p>
+      </section>
+
+      <section class="faq-container container">
+        {{#each categorias}}
+
+        <div class="faq-category">
+          <div class="faq-category__heading">
+            <h2>{{nombre}}</h2>
+
+            <p>{{descripcion}}</p>
+          </div>
+
+          <div class="faq-list">{{#each preguntas}} {{>FaqItem}} {{/each}}</div>
+        </div>
+
+        {{/each}}
+      </section>
+
+      <section class="faq-contact">
+        <div class="faq-contact__content">
+          <span>¿NECESITAS MÁS AYUDA?</span>
+
+          <h2>Estamos aquí para ayudarte</h2>
+
+          <p>
+            Si no encontraste la respuesta que buscabas, comunícate con nuestro
+            equipo y resolveremos tus dudas.
+          </p>
+
+          <a
+            href="https://wa.me/50489639388"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="faq-contact__button"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </section>
     </main>
 
     {{>Footer}}
-
-</body>
-
+  </body>
 </html>

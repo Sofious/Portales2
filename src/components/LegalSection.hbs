@@ -1,0 +1,13 @@
+<section class="legal-section" id="{{id}}">
+    <h2>{{titulo}}</h2>
+    {{#each parrafos}}
+        <p>{{this}}</p>
+    {{/each}}
+    {{#if items}}
+        <ul>
+            {{#each items}}
+                <li>{{this}}</li>
+            {{/each}}
+        </ul>
+    {{/if}}
+</section>

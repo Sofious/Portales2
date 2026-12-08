@@ -22,7 +22,7 @@ function normalize(item) {
         ? null : Math.round(n * 100) / 100;
     const qty = Number(item.quantity ?? 1);
     const quantity = Number.isFinite(qty) ? Math.max(1, Math.min(MAX_QTY, Math.trunc(qty))) : 1;
-    return { id, name, price, quantity };
+    return { id, name, price, quantity, imagen: item.imagen ?? '' };
 }
 
 export function getCart() {
@@ -203,3 +203,63 @@ if (typeof document !== 'undefined') {
     const root = document.getElementById('dub-cart');
     if (root) initCart(root);
 }
+
+
+ 
+// Integracion con el catalogo del proyecto grupal
+
+export function agregarProducto(producto) {
+    return addToCart({
+        id: producto.id,
+        name: producto.nombre,
+        price: producto.precio,
+        quantity: producto.cantidad ?? 1,
+        imagen: producto.imagen
+    });
+}
+
+export function obtenerCarrito() {
+    return getCart().map(item => ({
+        id: item.id,
+        nombre: item.name,
+        precio: item.price,
+        cantidad: item.quantity,
+        imagen: item.imagen
+    }));
+}
+
+export function contarProductos() {
+    return summarizeCart(getCart()).units;
+}
+
+export function actualizarContador() {
+    const contador = document.getElementById('cart-count');
+    if (!contador) return;
+
+    const total = contarProductos();
+    contador.textContent = total;
+    contador.hidden = total === 0;
+}
+
+// Recuperar solicitudes del almacenamiento anterior
+try {
+    if (localStorage.getItem(CART_KEY) === null) {
+        const anterior = JSON.parse(
+            localStorage.getItem('carrito') || '[]'
+        );
+
+        if (Array.isArray(anterior)) {
+            anterior.forEach(producto => {
+                agregarProducto(producto);
+            });
+        }
+    }
+} catch (error) {
+    console.warn('No se recupero el carrito anterior', error);
+}
+
+actualizarContador();
+
+window.addEventListener('dub:cart-updated', actualizarContador);
+window.addEventListener('storage', actualizarContador);
+
