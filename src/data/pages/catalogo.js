@@ -23,12 +23,11 @@ const motos = motosPorMarca.map((grupo) => ({
 const nombresMotos = motos.flatMap((grupo) => grupo.modelos.map((m) => m.valor));
 
 const anios = [];
-for (let anio = 2026; anio >= 2010; anio--) {
+for (let anio = 2026; anio >= 2023; anio--) {
     anios.push(anio);
 }
 
-// compat() vacío = producto universal; los años (2010-2026) son de ejemplo
-const compat = (modelos = [], desde = 2010, hasta = 2026) => {
+const compat = (modelos = [], desde = 2023, hasta = 2026) => {
     modelos.forEach((modelo) => {
         if (!nombresMotos.includes(modelo)) {
             throw new Error(`La moto "${modelo}" no está en motosPorMarca`);

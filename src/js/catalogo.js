@@ -11,8 +11,6 @@ const mensajeVacio = document.getElementById("catalogo-vacio");
 
 const tarjetas = Array.from(document.querySelectorAll(".product-card"));
 
-// Revisa si el producto sirve para la moto y el año elegidos
-// Lista vacia = producto universal (sirve para todas)
 function esCompatible(compatibilidad, moto, anio) {
     if (compatibilidad.length === 0) return true;
 
@@ -23,7 +21,6 @@ function esCompatible(compatibilidad, moto, anio) {
     });
 }
 
-// Muestra u oculta las tarjetas segun los filtros
 function filtrar() {
     const categoria = selectCategoria.value;
     const moto = selectMoto.value;
@@ -53,7 +50,6 @@ function limpiar() {
     filtrar();
 }
 
-// Agregar al carrito (un solo listener para todas las tarjetas)
 grid.addEventListener("click", (evento) => {
     const boton = evento.target.closest(".product-card-add");
     if (!boton) return;
@@ -67,7 +63,6 @@ grid.addEventListener("click", (evento) => {
         imagen: tarjeta.dataset.imagen
     });
 
-    // Aviso rapido en el boton
     boton.textContent = "Agregado ✓";
     boton.classList.add("is-added");
     setTimeout(() => {
@@ -83,7 +78,6 @@ grid.addEventListener("click", (evento) => {
 botonLimpiar.addEventListener("click", limpiar);
 formulario.addEventListener("submit", (evento) => evento.preventDefault());
 
-// Si llega ?categoria=motor (por ejemplo desde el footer), se aplica
 const categoriaUrl = new URLSearchParams(window.location.search).get("categoria");
 if (categoriaUrl) {
     selectCategoria.value = categoriaUrl;

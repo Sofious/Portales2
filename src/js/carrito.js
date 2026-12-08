@@ -1,8 +1,5 @@
-// Contrato con el catálogo: import { addToCart } from './carrito.js';
-// addToCart({ id: 'sku-123', name: 'Repuesto', price: 350, quantity: 1 });
-// price: número en lempiras, o null para artículos por cotizar.
 export const CART_KEY = 'dub.cart.v1';
-// Teléfono publicado en index.html, con prefijo de Honduras. Confirmar que recibe WhatsApp.
+
 export const WHATSAPP_NUMBER = '50489639388';
 const MAX_QTY = 99;
 const MAX_ITEMS = 50;
@@ -112,7 +109,6 @@ function initCart(root) {
     function makeItem(item) {
         const li = document.createElement('li');
         li.className = 'dc-item';
-        // Esta plantilla es fija. Los valores del catálogo se insertan con textContent.
         li.innerHTML = `<div class="dc-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4" stroke-linejoin="round"/></svg></div>
             <div><div class="dc-item-name"></div><div class="dc-item-unit"></div><div class="dc-qty"><button type="button" data-action="minus">−</button><span></span><button type="button" data-action="plus">+</button></div></div>
             <div class="dc-item-right"><div class="dc-item-total"></div><button type="button" class="dc-text-button" data-action="remove">Eliminar</button></div>`;
@@ -204,8 +200,6 @@ if (typeof document !== 'undefined') {
     if (root) initCart(root);
 }
 
-
- 
 // Integracion con el catalogo del proyecto grupal
 
 export function agregarProducto(producto) {
