@@ -4,6 +4,7 @@ import politicasPage from "./pages/politicas.js";
 import blogPage from "./pages/blog.js";
 import faqPage from "./pages/faq.js";
 import categorias from "./categorias.js";
+import galeriaPage from "./pages/galeria.js";
 
 // Datos compartidos por todas las paginas (header y footer los usan)
 const baseContext = {
@@ -27,6 +28,7 @@ const pages = {
   "/politicas.html": politicasPage,
   "/blog.html": blogPage,
   "/faq.html": faqPage,
+  "/galeria.html": galeriaPage,
 };
 
 const getPageContext = (pagePath) => {
