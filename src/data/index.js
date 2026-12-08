@@ -1,3 +1,5 @@
+import inicioPage from "./pages/inicio.js";
+import acercaPage from "./pages/acerca.js";
 import catalogoPage from "./pages/catalogo.js";
 import contactoPage from "./pages/contacto.js";
 import politicasPage from "./pages/politicas.js";
@@ -22,6 +24,9 @@ const baseContext = {
 
 // Cada pagina HTML apunta a su archivo de datos
 const pages = {
+  "/": inicioPage,
+  "/index.html": inicioPage,
+  "/acerca.html": acercaPage,
   "/catalogo.html": catalogoPage,
   "/contacto.html": contactoPage,
   "/politicas.html": politicasPage,

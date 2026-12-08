@@ -13,15 +13,68 @@
 
     {{>Header}}
 
-    <main class="container basic-page">
-        <h1>Inicio</h1>
-        <p>Bienvenido a DUB Accessories Shop.</p>
-        <p>Repuestos y accesorios para motocicletas en Tegucigalpa, Honduras.</p>
-        <p>Teléfono: 8963-9388</p>
-        <p>Correo: dubshop019@gmail.com</p>
-    </main>
+    <section class="home-hero">
+        <div class="home-carousel">
+            <div class="carousel-slides">
+                {{#each hero.fotos}}
+                    <img class="carousel-slide{{#if @first}} is-active{{/if}}" src="{{imagen}}" alt="{{alt}}"{{#unless @first}} loading="lazy"{{/unless}}>
+                {{/each}}
+            </div>
+
+            <button type="button" class="carousel-btn carousel-prev" aria-label="Foto anterior">&#8249;</button>
+            <button type="button" class="carousel-btn carousel-next" aria-label="Foto siguiente">&#8250;</button>
+
+            <div class="carousel-dots">
+                {{#each hero.fotos}}
+                    <button type="button" class="carousel-dot{{#if @first}} is-active{{/if}}" aria-label="Ir a la foto {{@index}}"></button>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="home-hero-cta">
+            <h2>{{hero.titulo}}</h2>
+            <p>{{hero.texto}}</p>
+            <a href="{{hero.enlace}}" class="primary-btn">{{hero.boton}}</a>
+        </div>
+    </section>
+
+    <section class="home-section">
+        <h2 class="section-title">Productos destacados</h2>
+
+        <div class="featured-holder">
+            {{#each destacados}}
+                {{>FeaturedCard}}
+            {{/each}}
+        </div>
+    </section>
+
+    <section class="home-section">
+        <h2 class="section-title">Galería DUB</h2>
+
+        <div class="corkboard">
+            {{#each fotos}}
+                {{>PhotoCard}}
+            {{/each}}
+        </div>
+    </section>
+
+    <section class="home-section">
+        <h2 class="section-title">Explora por categoría</h2>
+
+        <div class="grid">
+            <div class="row">
+                {{#each categorias}}
+                    <div class="col-12 col-m-6 col-l-4">
+                        <a class="grid-cell" href="catalogo.html?categoria={{slug}}">{{nombre}}</a>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+    </section>
 
     {{>Footer}}
+
+    <script type="module" src="/src/js/carousel.js"></script>
 
 </body>
 

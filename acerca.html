@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Acerca de la tienda | DUB Accessories Shop</title>
+    <title>Nosotros | DUB Accessories Shop</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="src/less/style.less" />
 </head>
@@ -13,8 +13,31 @@
 
     {{>Header}}
 
-    <main class="container section">
-        <h1>Acerca de la tienda</h1>
+    {{>PageHero
+        hero_eyebrow="Nosotros"
+        hero_title="Acerca de DUB"
+        hero_text="Repuestos, accesorios y asesoría para motociclistas en Tegucigalpa y todo Honduras."
+    }}
+
+    <main class="about-page">
+        <h2 class="section-title">Quiénes somos</h2>
+
+        <section class="about-grid">
+            {{#each tarjetas}}
+                {{>AboutCard}}
+            {{/each}}
+        </section>
+
+        <section class="context-box">
+            <h2>Lo que nos define</h2>
+            <p>En DUB Accessories Shop trabajamos para que tu motocicleta esté siempre lista:</p>
+
+            <ul>
+                {{#each valores}}
+                    <li>{{this}}</li>
+                {{/each}}
+            </ul>
+        </section>
     </main>
 
     {{>Footer}}

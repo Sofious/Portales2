@@ -1,0 +1,111 @@
+/* ==============================
+   PÁGINA NOSOTROS
+============================== */
+
+.about-page {
+    .container();
+    padding: @espaciado-xl 0;
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: @espaciado-lg;
+        margin-bottom: @espaciado-xl;
+
+        .about-card {
+            .card-base();
+            .flex-column();
+
+            transition: border-color @transicion-rapida;
+
+            &:hover {
+                border-color: @color-acento;
+            }
+
+            .about-card-source {
+                color: @color-destacado;
+                font-size: @texto-pequeno;
+                font-weight: bold;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-bottom: @espaciado-sm;
+            }
+
+            h3 {
+                color: @color-texto;
+                font-size: @texto-subtitulo;
+                margin-bottom: @espaciado-sm;
+            }
+
+            p {
+                flex-grow: 1;
+                color: @color-texto-secundario;
+                line-height: 1.7;
+                margin-bottom: @espaciado-md;
+            }
+
+            .about-card-meta {
+                border-top: 1px solid @color-borde;
+                padding-top: @espaciado-sm;
+                color: @color-texto-secundario;
+                font-size: @texto-pequeno;
+            }
+        }
+    }
+
+    .context-box {
+        background-color: @color-superficie;
+        border: 1px solid @color-borde;
+        border-radius: @radio-borde-lg;
+        padding: @espaciado-lg;
+
+        h2 {
+            color: @color-acento;
+            font-size: @texto-titulo;
+            margin-bottom: @espaciado-sm;
+        }
+
+        p {
+            color: @color-texto-secundario;
+            line-height: 1.7;
+            margin-bottom: @espaciado-md;
+        }
+
+        ul {
+            list-style: none;
+
+            li {
+                position: relative;
+                padding-left: @espaciado-lg;
+                margin-bottom: @espaciado-sm;
+                color: @color-texto;
+
+                &::before {
+                    content: "•";
+                    position: absolute;
+                    left: 0;
+                    top: -2px;
+                    color: @color-acento;
+                    font-size: @texto-subtitulo;
+                }
+            }
+        }
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: @breaks[tablet]) {
+    .about-page {
+        .context-box {
+            padding: @espaciado-md;
+
+            h2 {
+                font-size: @texto-subtitulo;
+            }
+        }
+    }
+}

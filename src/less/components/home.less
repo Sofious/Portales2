@@ -1,0 +1,397 @@
+/* ==============================
+   SECCIONES GENERALES
+============================== */
+
+.home-section {
+    .container();
+    padding: @espaciado-xl 0;
+}
+
+.section-title {
+    color: @color-texto;
+    font-size: @texto-titulo;
+    border-left: 4px solid @color-acento;
+    padding-left: @espaciado-md;
+    margin-bottom: @espaciado-lg;
+}
+
+
+/* ==============================
+   HERO DE INICIO
+============================== */
+
+.home-hero {
+    position: relative;
+
+    .home-carousel {
+        position: relative;
+        height: 480px;
+        overflow: hidden;
+
+        @media (min-width: @breaks[tablet]) {
+            height: 560px;
+        }
+
+        @media (min-width: @breaks[desktop]) {
+            height: 640px;
+        }
+    }
+
+    .carousel-slides {
+        position: absolute;
+        inset: 0;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+
+        &.is-active {
+            opacity: 1;
+        }
+    }
+
+    .carousel-btn {
+        .flex-center();
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 3;
+
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid @color-borde;
+        border-radius: 50%;
+
+        background-color: fade(@color-principal, 60%);
+        color: @color-texto;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+        .transition();
+
+        &:hover {
+            background-color: @color-acento;
+            color: @color-principal;
+        }
+
+        &.carousel-prev {
+            left: @espaciado-md;
+        }
+
+        &.carousel-next {
+            right: @espaciado-md;
+        }
+    }
+
+    .carousel-dots {
+        position: absolute;
+        bottom: @espaciado-md;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+
+        display: flex;
+        gap: @espaciado-sm;
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: fade(@color-texto, 50%);
+            cursor: pointer;
+            .transition();
+
+            &.is-active {
+                background-color: @color-acento;
+            }
+        }
+    }
+
+    .home-hero-cta {
+        z-index: 2;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        .flex-column();
+        align-items: center;
+        gap: @espaciado-sm;
+
+        width: 90%;
+        max-width: 520px;
+        padding: @espaciado-lg;
+
+        background-color: fade(@color-superficie, 92%);
+        border: 1px solid @color-borde;
+        border-radius: @radio-borde-md;
+        box-shadow: @sombra-media;
+        text-align: center;
+
+        h2 {
+            color: @color-texto;
+            font-size: @texto-titulo;
+            line-height: 1.1;
+        }
+
+        p {
+            color: @color-texto-secundario;
+            line-height: 1.6;
+        }
+
+        .primary-btn {
+            .button-primary();
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+    }
+}
+
+
+/* ==============================
+   TARJETAS DESTACADAS
+============================== */
+
+.featured-holder {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: @espaciado-lg;
+
+    .featured-card {
+        .card-base();
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        padding: 0;
+        overflow: hidden;
+        .flex-column();
+
+        .featured-card-header {
+            height: 200px;
+
+            img {
+                .image-cover();
+            }
+        }
+
+        .featured-card-body {
+            flex-grow: 1;
+            padding: @espaciado-md;
+
+            h3 {
+                color: @color-texto;
+                font-size: @texto-subtitulo;
+                margin-bottom: @espaciado-xs;
+            }
+
+            p {
+                color: @color-texto-secundario;
+                font-size: @texto-normal;
+                line-height: 1.6;
+                margin-bottom: @espaciado-sm;
+            }
+
+            .featured-card-price {
+                color: @color-destacado;
+                font-size: @texto-subtitulo;
+                font-style: normal;
+                font-weight: bold;
+            }
+        }
+
+        .featured-card-footer {
+            margin-top: auto;
+            padding: 0 @espaciado-md @espaciado-md;
+
+            a {
+                display: block;
+                text-align: center;
+                padding: @espaciado-sm @espaciado-md;
+
+                background-color: @color-acento;
+                color: @color-principal;
+                border-radius: @radio-borde-sm;
+                font-weight: bold;
+                text-decoration: none;
+                .transition();
+
+                &:hover {
+                    background-color: lighten(@color-acento, 10%);
+                }
+            }
+        }
+    }
+}
+
+
+/* ==============================
+   TABLERO DE CORCHO
+============================== */
+
+.corkboard {
+    width: 100%;
+    max-width: 1000px;
+    margin: @espaciado-md auto;
+    padding: 60px 40px;
+
+    background: #d2b48c;
+    background-image:
+        radial-gradient(rgba(0, 0, 0, 0.15) 15%, transparent 16%),
+        radial-gradient(rgba(0, 0, 0, 0.15) 15%, transparent 16%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 15px solid #6e473b;
+    border-radius: 4px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: @espaciado-xl;
+
+    .photo-card {
+        position: relative;
+        width: 200px;
+        margin: @espaciado-sm;
+        padding: 15px 15px 30px;
+
+        background: #fdfdfd;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0s;
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #ddd;
+        }
+
+        figcaption {
+            margin-top: 15px;
+            text-align: center;
+            font-size: @texto-normal;
+            font-weight: bold;
+            color: #333;
+        }
+
+        &:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            cursor: pointer;
+        }
+    }
+}
+
+/* Inclinaciones para simular fotos pegadas */
+.tilt-left {
+    transform: rotate(-6deg);
+}
+
+.tilt-right {
+    transform: rotate(5deg);
+}
+
+.tilt-left-subtle {
+    transform: rotate(-3deg);
+}
+
+.tilt-right-subtle {
+    transform: rotate(4deg);
+}
+
+/* Pines del corcho */
+.pin {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.3);
+    }
+}
+
+.red-pin {
+    background: linear-gradient(135deg, #ff4d4d, #b30000);
+}
+
+.blue-pin {
+    background: linear-gradient(135deg, #3399ff, #0052cc);
+}
+
+.green-pin {
+    background: linear-gradient(135deg, #33cc33, #006600);
+}
+
+.yellow-pin {
+    background: linear-gradient(135deg, #ffff33, #b3b300);
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (min-width: @breaks[desktop]) {
+    .home-hero {
+        .home-hero-cta {
+            left: 5%;
+            max-width: 480px;
+            transform: translateY(-50%);
+            align-items: flex-start;
+            text-align: left;
+        }
+    }
+}
+
+@media (max-width: @breaks[tablet]) {
+    .home-hero {
+        .home-carousel {
+            height: 420px;
+        }
+
+        .carousel-btn {
+            display: none;
+        }
+
+        .home-hero-cta {
+            padding: @espaciado-md;
+
+            h2 {
+                font-size: @texto-subtitulo;
+            }
+        }
+    }
+
+    .corkboard {
+        padding: @espaciado-lg @espaciado-md;
+        border-width: 10px;
+
+        .photo-card {
+            width: 150px;
+        }
+    }
+}

@@ -1,0 +1,73 @@
+/* ==============================
+   GRID DE 12 COLUMNAS
+============================== */
+
+.generarColumnas(@prefix, @columns, @iteracion: 1) when (@iteracion =< @columns) {
+    @selector: ~".col-@{prefix}@{iteracion}";
+    @selectorOffset: ~".offset-@{prefix}@{iteracion}";
+    @ancho: (100% / @columns * @iteracion);
+
+    @{selector} {
+        flex-basis: @ancho;
+    }
+
+    @{selectorOffset} {
+        margin-left: @ancho;
+    }
+
+    .generarColumnas(@prefix, @columns, (@iteracion + 1));
+}
+
+.grid {
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+
+        [class*="col-"] {
+            flex: 0 0;
+            display: flex;
+            border: 1px solid @color-borde;
+            background-color: @color-superficie;
+        }
+
+        .generarColumnas("", 12);
+
+        .offset-clear {
+            margin-left: 0;
+        }
+
+        @media (min-width: @breaks[tablet]) {
+            .generarColumnas("m-", 12);
+
+            .offset-m-clear {
+                margin-left: 0;
+            }
+        }
+
+        @media (min-width: @breaks[desktop]) {
+            .generarColumnas("l-", 12);
+
+            .offset-l-clear {
+                margin-left: 0;
+            }
+        }
+    }
+
+    .grid-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: @espaciado-lg @espaciado-md;
+
+        color: @color-texto;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        .transition();
+
+        &:hover {
+            color: @color-acento;
+        }
+    }
+}
