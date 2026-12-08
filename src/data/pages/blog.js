@@ -12,7 +12,7 @@ const data = {
     titulo: "Todo lo que necesitas para disfrutar tu motocicleta al máximo",
     descripcion:
       "Encuentra información, recomendaciones y consejos para conocer mejor tu motocicleta, elegir los accesorios adecuados y mantenerla siempre en buenas condiciones.",
-    imagen: "/img/blog/destacado-blog.jpg",
+    imagen: "/img/blog/portada-blog.jpg",
   },
 
   categorias: [
