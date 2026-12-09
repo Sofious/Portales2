@@ -1,4 +1,4 @@
-PROYECTO: DUB Accessories Shop 1
+PROYECTO: DUB Accessories Shop
 ASIGNATURA: Programación Web 2
 REPOSITORIO: https://github.com/Sofious/Portales2
 SITIO PUBLICADO: https://sofious.github.io/Portales2/
