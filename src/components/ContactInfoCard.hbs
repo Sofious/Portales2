@@ -1,7 +1,7 @@
 <article class="contact-card">
     <span class="contact-card-label">{{etiqueta}}</span>
     {{#if enlace}}
-        <a href="{{enlace}}" class="contact-card-value">{{valor}}</a>
+        <a href="{{enlace}}" class="contact-card-value"{{#if externo}} target="_blank" rel="noopener"{{/if}}>{{valor}}</a>
     {{else}}
         <p class="contact-card-value">{{valor}}</p>
     {{/if}}
