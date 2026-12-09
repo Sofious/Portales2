@@ -1,0 +1,36 @@
+PROYECTO: DUB Accessories Shop 1
+ASIGNATURA: Programación Web 2
+REPOSITORIO: https://github.com/Sofious/Portales2
+SITIO PUBLICADO: https://sofious.github.io/Portales2/
+
+INTEGRANTES
+
+1. Nombre completo: Wilmer Adonys Gotay Padilla
+   Número de cuenta: 0201200500540
+   Usuario de GitHub: wgotay16-arch
+   Perfil: https://github.com/wgotay16-arch
+
+2. Nombre completo: Daniel Alexander Chávez Castillo
+   Número de cuenta: 1503200000453
+   Usuario de GitHub: danachavezc55-max
+   Perfil: https://github.com/danachavezc55-max
+
+3. Nombre completo: Duenis Fernando Rodríguez Muñoz
+   Número de cuenta: 0209200601871
+   Usuario de GitHub: Duenis2005
+   Perfil: https://github.com/Duenis2005
+
+4. Nombre completo: Daniela Sofía Álvarez Reyes
+   Número de cuenta: 0801200309515
+   Usuario de GitHub: Sofious
+   Perfil: https://github.com/Sofious
+
+5. Nombre completo: Allysson Daviana Maldonado Henríquez
+   Número de cuenta: 1101200500801
+   Usuario de GitHub: allyssonmaldonado
+   Perfil: https://github.com/allyssonmaldonado
+
+6. Nombre completo: José Roberto Fúnez Cruz
+   Número de cuenta: 1709 2004 00244
+   Usuario de GitHub: JoseFunez24
+   Perfil: https://github.com/JoseFunez24
