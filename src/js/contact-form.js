@@ -1,4 +1,3 @@
-// Formulario de contacto: arma el mensaje y abre WhatsApp (sin servidor, sin avisos de seguridad).
 const form = document.querySelector(".contact-form");
 
 if (form) {
