@@ -1,6 +1,6 @@
-<form class="contact-form" action="mailto:{{contacto.correo}}" method="post" enctype="text/plain">
+<form class="contact-form" action="{{contacto.whatsappEnlace}}" method="get" target="_blank" data-whatsapp="{{contacto.whatsappEnlace}}">
     <h2>Envíanos un mensaje</h2>
-    <p class="contact-form-hint">Los campos con <span aria-hidden="true">*</span> son obligatorios.</p>
+    <p class="contact-form-hint">Los campos con <span aria-hidden="true">*</span> son obligatorios. Al enviar, se abrirá WhatsApp con tu mensaje listo.</p>
 
     <div class="form-row">
         <div class="form-group">
@@ -42,5 +42,5 @@
         </label>
     </div>
 
-    <button type="submit" class="contact-submit">Enviar mensaje</button>
+    <button type="submit" class="contact-submit">Enviar por WhatsApp</button>
 </form>
